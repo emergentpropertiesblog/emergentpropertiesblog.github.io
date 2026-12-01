@@ -349,3 +349,106 @@ a[href^="#fn:"].footnote {
         }
     }
 }
+
+// Subscribe call-to-action styles
+.subscribe-button {
+    display: inline-block;
+    background-color: #DB4C40;
+    color: #fff !important;
+    font-family: $sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 0.6rem 1.4rem;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+
+    &:hover,
+    &:focus {
+        background-color: darken(#DB4C40, 10%);
+        color: #fff !important;
+        transform: translateY(-1px);
+    }
+}
+
+// Box at the end of every post
+.subscribe-cta {
+    margin: 3rem 0 1rem;
+    padding: 1.75rem 1.5rem;
+    border: 1px solid rgba(219, 76, 64, 0.35);
+    border-left: 4px solid #DB4C40;
+    border-radius: 8px;
+    background-color: rgba(219, 76, 64, 0.05);
+    text-align: center;
+
+    .subscribe-cta-title {
+        font-family: $sans-serif;
+        font-size: 1.3rem;
+        margin: 0 0 0.5rem;
+        color: $default-shade;
+    }
+
+    .subscribe-cta-text {
+        margin: 0 0 1.25rem;
+        color: $default-color;
+    }
+}
+
+// "Subscribe" link as a rounded-rectangle button in the nav menus.
+// The negative margins cancel out the padding, so the text itself stays
+// aligned with the other links and the line spacing doesn't change.
+.nav li.nav-subscribe a,
+.homepage .bottom-half .homepage-nav li.nav-subscribe a {
+    display: inline-block;
+    background-color: rgba(219, 76, 64, 0.8);
+    color: #fff !important;
+    padding: 0.2rem 0.6rem;
+    margin: -0.2rem -0.6rem;
+    border-radius: 5px;
+    // Thin dark outline; an inset shadow (not a border) so it adds no width
+    // and the text stays aligned with the other links
+    box-shadow: inset 0 0 0 1px #8f2a21;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+
+    &:hover,
+    &:focus {
+        background-color: rgba(219, 76, 64, 0.95);
+    }
+}
+
+.nav li.nav-subscribe:hover,
+.nav li.nav-subscribe:focus {
+    opacity: 1;
+}
+
+// Homepage pagination: list every page number
+.pagination .page-numbers {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+
+    .page-number {
+        display: inline-block;
+        min-width: 2rem;
+        padding: 0.2rem 0.4rem;
+        border-radius: 5px;
+        font-size: 1.1rem;
+        line-height: 1.5;
+        text-align: center;
+    }
+
+    a.page-number:hover,
+    a.page-number:focus {
+        background-color: rgba(219, 76, 64, 0.1);
+    }
+
+    .current {
+        color: $default-shade;
+        font-weight: 600;
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 4px;
+    }
+}
