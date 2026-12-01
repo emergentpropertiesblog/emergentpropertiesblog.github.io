@@ -13,7 +13,7 @@
           <img src="{{ '/assets/images/logored.png' | relative_url }}" alt="Logo" class="logo"> <!-- Update the path to your logo -->
           <h1 class="blog-title">{{ site.title }}</h1>
         </div>
-        <p class="blog-summary">We are six  <a href="{{ '/about' | prepend: site.baseurl }}">physician-scientists</a> who have discussions that cross individual fields to create new perspectives on science, medicine, and society. Check out our <a href="{{ '/2025/04/01/emergent-properties' | prepend: site.baseurl }}">first post</a> to learn more about our goals, and sign up for our <a href="{{ '/subscribe' | prepend: site.baseurl }}">newsletter</a> to hear about new posts.</p>
+        <p class="blog-summary">We are six  <a href="{{ '/about' | prepend: site.baseurl }}">physician-scientists</a> who have discussions that cross individual fields to create new perspectives on science, medicine, and society. Check out our <a href="{{ '/2025/04/01/emergent-properties' | prepend: site.baseurl }}">first post</a> to learn more about our goals, and <a href="{{ '/subscribe' | prepend: site.baseurl }}">sign up for email updates</a> to hear about new posts.</p>
       </div>
     
       <div class="bottom-half">
@@ -22,7 +22,7 @@
             <ul>
               <li><a href="{{ '/archive' | prepend: site.baseurl }}/">All posts</a></li>
               <li><a href="{{ '/tags' | prepend: site.baseurl }}">Tags</a></li>
-              <li><a href="{{ '/subscribe' | prepend: site.baseurl }}">Newsletter</a></li>
+              <li class="nav-subscribe"><a href="{{ '/subscribe' | prepend: site.baseurl }}">Subscribe</a></li>
               <li><a href="{{ '/about' | prepend: site.baseurl }}">About</a></li>
             </ul>
           </div>
@@ -59,7 +59,17 @@
               <a href="{{ paginator.next_page_path | prepend: site.baseurl }}" class="right arrow">&#8594;</a>
             {% endif %}
           
-            <span>{{ paginator.page }}</span>
+            <div class="page-numbers">
+              {% for page_num in (1..paginator.total_pages) %}
+                {% if page_num == paginator.page %}
+                  <span class="page-number current" aria-current="page">{{ page_num }}</span>
+                {% elsif page_num == 1 %}
+                  <a href="{{ site.baseurl }}/" class="page-number">{{ page_num }}</a>
+                {% else %}
+                  <a href="{{ site.paginate_path | prepend: site.baseurl | replace: ':num', page_num }}" class="page-number">{{ page_num }}</a>
+                {% endif %}
+              {% endfor %}
+            </div>
           </div>
 
 
